@@ -2,7 +2,7 @@
 //  RuntimeProtocolMetadata.swift
 //  astrolabe-protocol
 //
-//  Created by regulusleow on 2026/7/16.
+//  Created by 轩辕十四 on 2026/7/16.
 //
 
 public enum RuntimeProtocolMetadata {
