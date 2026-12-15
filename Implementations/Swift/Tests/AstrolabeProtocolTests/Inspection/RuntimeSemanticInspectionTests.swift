@@ -149,10 +149,10 @@ final class RuntimeSemanticInspectionTests: XCTestCase {
     }
 
     func testPathUsesUTF8BudgetAndTextAttributesRejectInvalidValues() throws {
-        XCTAssertThrowsError(try RuntimeInspectionIssue(code: RuntimeNamespacedIdentifier(rawValue: "inspection.limit"), path: String(repeating: "界", count: 342)))
+        XCTAssertThrowsError(try RuntimeInspectionIssue(code: RuntimeNamespacedIdentifier(rawValue: "inspection.limit"), path: String(repeating: "\u{754C}", count: 342)))
         XCTAssertNoThrow(try RuntimeInspectionIssue(code: RuntimeNamespacedIdentifier(rawValue: "inspection.limit"), path: String(repeating: "a", count: 1024)))
         let identifier = try RuntimeAttributeIdentifier(rawValue: "common.text.content")
-        XCTAssertThrowsError(try RuntimeSemanticTextField(path: "text", attribute: RuntimeAttribute(identifier: identifier, value: .string(String(repeating: "界", count: 5462)))))
+        XCTAssertThrowsError(try RuntimeSemanticTextField(path: "text", attribute: RuntimeAttribute(identifier: identifier, value: .string(String(repeating: "\u{754C}", count: 5462)))))
         XCTAssertThrowsError(try RuntimeSemanticTextField(path: "color", attribute: RuntimeAttribute(identifier: identifier, value: .color(RuntimeColor(colorSpace: "sRGB", red: 1.01, green: 0, blue: 0, alpha: 1)))))
         XCTAssertThrowsError(try RuntimeSemanticTextField(path: "size", attribute: RuntimeAttribute(identifier: identifier, value: .measurement(RuntimeMeasurement(value: .infinity, unit: .scaledLogical)))))
         XCTAssertThrowsError(try RuntimeSemanticTextField(path: "extra", attribute: RuntimeAttribute(identifier: identifier, value: .object(["text": .string(String(repeating: "x", count: 16385))]))))

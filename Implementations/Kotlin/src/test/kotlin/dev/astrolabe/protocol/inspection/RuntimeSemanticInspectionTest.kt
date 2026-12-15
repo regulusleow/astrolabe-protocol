@@ -105,11 +105,11 @@ class RuntimeSemanticInspectionTest {
     @Test
     fun `UTF-8 path and text budgets and color ranges are enforced`() {
         assertFailsWith<IllegalArgumentException> {
-            RuntimeInspectionIssue(RuntimeNamespacedIdentifier("inspection.limit"), "界".repeat(342))
+            RuntimeInspectionIssue(RuntimeNamespacedIdentifier("inspection.limit"), "\u754C".repeat(342))
         }
         val identifier = RuntimeAttributeIdentifier("common.text.content")
         assertFailsWith<IllegalArgumentException> {
-            RuntimeSemanticTextField("text", RuntimeAttribute(identifier, RuntimeAttributeValue.StringValue("界".repeat(5462))))
+            RuntimeSemanticTextField("text", RuntimeAttribute(identifier, RuntimeAttributeValue.StringValue("\u754C".repeat(5462))))
         }
         assertFailsWith<IllegalArgumentException> {
             RuntimeSemanticTextField("color", RuntimeAttribute(identifier, RuntimeAttributeValue.Color(RuntimeColor("sRGB", 1.01, 0.0, 0.0, 1.0))))

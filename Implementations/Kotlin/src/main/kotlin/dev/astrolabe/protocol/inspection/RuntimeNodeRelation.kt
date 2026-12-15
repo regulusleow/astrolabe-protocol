@@ -2,7 +2,7 @@
 //  RuntimeNodeRelation.kt
 //  astrolabe-protocol
 //
-//  Created by 轩辕十四 on 2026/8/4.
+//  Created by regulusleow on 2026/8/4.
 //
 
 package dev.astrolabe.protocol

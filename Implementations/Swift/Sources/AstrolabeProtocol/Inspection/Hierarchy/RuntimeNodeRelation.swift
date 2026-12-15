@@ -2,7 +2,7 @@
 //  RuntimeNodeRelation.swift
 //  astrolabe-protocol
 //
-//  Created by 轩辕十四 on 2026/8/4.
+//  Created by regulusleow on 2026/8/4.
 //
 
 /// Directed platform-neutral relation between two captured Runtime nodes.

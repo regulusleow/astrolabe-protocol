@@ -2,7 +2,7 @@
 //  RuntimeNodeDetail.swift
 //  astrolabe-protocol
 //
-//  Created by 轩辕十四 on 2026/7/16.
+//  Created by regulusleow on 2026/7/16.
 //
 
 public struct RuntimeAttributeIdentifier: Codable, Equatable, Hashable, Sendable {
